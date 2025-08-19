@@ -1,0 +1,367 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Oswald:wght@200..700&family=Poly:ital@0;1&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body {
+  font-family: "Josefin Sans", sans-serif;
+  background: #fafafa;
+  color: #333;
+  line-height: 1.6;
+}
+
+:root {
+  --roxo-escuro: #6a1b9a;
+  --roxo-medio: #9c27b0;
+  --rosa: #e91e63;
+  --amarelo: #ffca28;
+  --branco: #fafafa;
+}
+
+/* ---------------- HEADER ---------------- */
+header {
+  background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo-medio));
+  color: var(--branco);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+header h1 {
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+   font-family: "Roboto", sans-serif;
+   color:var(--roxo-escuro), var(--roxo-medio);
+}
+
+nav {
+  display: block;
+}
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+  padding: 0.6rem 1.2rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+}
+nav ul li {
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  padding: 6px 12px;
+  border-radius: 6px;
+}
+nav a{
+  text-decoration: none;
+  color: white;
+  transition: all 0.5s;
+}
+
+nav a:hover{
+  background-color: #9c27b0;
+  padding: 10px;
+  border-radius: 10px;
+}
+/* BOTÕES MENU MOBILE */
+.menu-toggle,
+.close-btn {
+  background: var(--roxo-escuro);
+  padding: 8px 12px;
+  border: none;
+  color: white;
+  font-size: 1.8rem;
+  cursor: pointer;
+  border-radius: 8px;
+  display: none;
+}
+.menu-toggle:hover,
+.close-btn:hover {
+  background: var(--rosa);
+}
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+}
+
+/* ---------------- HERO ---------------- */
+.hero {
+  background: url("./img/LOGO-removebg-preview.png") no-repeat center;
+  background-size: contain;
+  height: 380px;
+  margin: 30px auto;
+  animation: flutuar 4s ease-in-out infinite;
+}
+@keyframes flutuar {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0); }
+}
+
+/* ---------------- CONTAINER ---------------- */
+.container {
+  text-align: center;
+  margin-top: 40px;
+}
+.container h3 {
+  font-size: 2.2rem;
+  font-weight: bold;
+  color: var(--roxo-escuro);
+  margin-bottom: 25px;
+  position: relative;
+}
+.container h3::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--rosa);
+  margin: 10px auto 0;
+  border-radius: 2px;
+}
+
+/* ---------------- PROMOÇÕES ---------------- */
+.promocoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+.promocoes img {
+  border-radius: 20px;
+  transition: all 0.4s ease;
+  max-width: 270px;
+}
+.promocoes img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.morango {
+  position: relative;
+}
+.morango .destaque {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: var(--rosa);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+/* ---------------- CARDÁPIO ---------------- */
+#cardapio {
+  text-align: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo-medio));
+  color: white;
+  margin-top: 30px;
+  border-radius: 30px 30px 0 0;
+}
+#cardapio h3 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+.itens-cardapio {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 900px;
+  margin: auto;
+}
+.itens {
+  background: #fff;
+  border-radius: 16px;
+  padding: 16px;
+  width: 200px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+.itens:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2);
+}
+.itens img {
+  width: 100%;
+  height: 140px;
+  border-radius: 12px;
+  margin-bottom: 12px;
+}
+.itens button {
+  background: linear-gradient(135deg, var(--rosa), var(--roxo-medio));
+  color: white;
+  border: none;
+  padding: 10px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+.itens button:hover {
+  opacity: 0.9;
+}
+
+/* ---------------- CARROSSEL AVALIAÇÕES ---------------- */
+.carrossel-container {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 20px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.1);
+  position: relative;
+}
+.carrossel {
+  display: none;
+  font-size: 1.1rem;
+}
+.estrelas {
+  color: #fbbc04;
+  margin: 10px 0;
+  font-size: 1.5rem;
+}
+#next, #prev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: var(--rosa);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+}
+#next { right: -20px; }
+#prev { left: -20px; }
+
+/* ---------------- FORMULÁRIO ---------------- */
+#formulario {
+  margin: 30px auto;
+  width: 60%;
+  padding: 25px;
+  background: linear-gradient(135deg, #ffeaf7, #fff3f9);
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+#formulario input {
+  margin: 10px 0;
+  padding: 12px;
+  width: 70%;
+  border-radius: 10px;
+  border: 2px solid var(--rosa);
+}
+#formulario button {
+  background: var(--amarelo);
+  padding: 12px 25px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 15px;
+  transition: all 0.3s ease;
+}
+
+
+#formulario button:hover {
+  background: #ffd95e;
+  transform: translateY(-3px);
+}
+
+footer {
+  background: linear-gradient(135deg, var(--roxo-escuro), var(--roxo-medio));
+  color: #eee;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.footer-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+footer h3 {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  color: #fff;
+}
+
+footer p {
+  margin: 5px 0;
+  font-size: 0.95rem;
+  color: #bbb;
+}
+
+footer a {
+  color: #4f9cf9;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer a:hover {
+  color: #fff;
+}
+
+.btn-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  background: #25d366;
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.btn-whatsapp i {
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+.btn-whatsapp:hover {
+  background: #1ebe5d;
+}
+
+
+/* ---------------- RESPONSIVO ---------------- */
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  nav { display: none; }
+  nav.active { 
+    display: flex; 
+    flex-direction: column; 
+    background: var(--roxo-escuro);
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+  }
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .itens { width: 90%; }
+  .hero { height: 250px; }
+  #formulario { width: 90%; }
+  .carrossel-container { margin: 20px; }
+}

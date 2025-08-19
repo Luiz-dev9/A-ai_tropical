@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maria doces</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet"/>
+  <style>
+    
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Maria doces</h1>
+
+    <nav id="menu">
+      <button class="close-btn" onclick="toggleMenu()">X</button>
+      <ul>
+        <li><a href="#acai1">Início</a></li>
+        <li><a href="#cardapio">Cardápio</a></li>
+        <li><a href="#opcoes">Monte o seu</a></li>
+        <li><a href="#acai4">Contato</a></li>
+      </ul>
+    </nav>
+
+    <button class="menu-toggle" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <div class="hero" data-aos="zoom-in" data-aos-duration="1200"></div>
+
+  <div id="acai1" class="container" data-aos="fade-up" data-aos-duration="1000">
+    <h3>Nossos combos</h3>
+    <div class="promocoes">
+      <div class="morango">
+        <div class="destaque">
+          <p>Oferta por tempo limitado</p>
+          <p>dois por 16R$</p>
+        </div>
+        <img src="./img/morango do amor.jpeg" alt="">
+      </div>
+      <img src="./img/300ml.webp" alt="" />
+      <img src="./img/açaiz.webp" alt="" />
+      <img src="./img/Tradicional.webp" alt="" />
+    </div>
+  </div>
+
+  <section id="cardapio" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100">
+    <h3>Vamos monta o seu <strong>açai</strong> vamos!!</h3>
+
+    <div class="itens-cardapio">
+      <div class="itens" data-aos="flip-left" data-aos-duration="800" data-aos-delay="200">
+        <img src="./img/200.jpeg" alt="200ml de açaí" />
+        <button onclick="escolherTamanho('200ml', 5, 4, 1, 2)">200ml: R$5.00</button>
+      </div>
+
+      <div class="itens" data-aos="flip-left" data-aos-duration="800" data-aos-delay="400">
+        <img src="./img/c2.jpeg" alt="300ml de açaí" />
+        <button onclick="escolherTamanho('300ml', 8, 5, 2, 2)">300ml: R$8.00</button>
+      </div>
+
+      <div class="itens" data-aos="flip-left" data-aos-duration="800" data-aos-delay="600">
+        <img src="./img/copo.jpeg" alt="500ml de açaí" />
+        <button onclick="escolherTamanho('500ml', 12, 5, 2, 2)">500ml: R$12.00</button>
+      </div>
+
+      <div class="itens" data-aos="flip-left" data-aos-duration="800" data-aos-delay="800">
+        <img src="./img/morango do amor.jpeg" alt="Morango do amor" />
+        <button onclick="escolherMorango()">Morango do Amor R$16.00</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="opcoes" style="display:none;text-align: center;" >
+    <h3>Adicionais (máx. <span id="maxAdc"></span>):</h3>
+    <div class="lista" id="listaAdicionais"></div>
+
+    <h3>Coberturas (máx. <span id="maxCob"></span>):</h3>
+    <div class="lista" id="listaCoberturas"></div>
+
+    <h3>Frutas (máx. <span id="maxFrutas"></span>):</h3>
+    <div class="lista" id="listaFrutas"></div>
+
+    <button onclick="confirmarEscolhas()">Próximo</button>
+  </div>
+
+  <div id="formulario" style="display:none;" data-aos="fade-up" data-aos-duration="800" data-aos-delay="300">
+    <h3>Dados para Entrega</h3>
+    <input type="text" id="nomeCliente" placeholder="digite seu nome.." required /><br />
+    <input type="text" id="enderecoCliente" placeholder="informe seu indereço" required /><br />
+    <button onclick="finalizarPedido()">Enviar Pedido</button>
+  </div>
+
+  <section id="avaliacoes" style="padding: 40px 20px; background: #fdf0fb; text-align:center;" data-aos="fade-up" data-aos-duration="1000">
+    <h2>O que nossos clientes dizem</h2>
+
+    <div class="carrossel-container" style="max-width: 600px; margin: 30px auto; position: relative;">
+      <div class="carrossel" style="display: none;">
+        <p>"Entrega rápida e produto sempre fresquinho. Nota 10!"</p>
+        <div class="estrelas" style="color: #fbbc04; font-size: 1.5rem; margin: 10px 0;">★★★★★</div>
+        <strong>Alex Bruno</strong>
+      </div>
+
+      <div class="carrossel" style="display: none;">
+        <p>"Adorei poder montar meu açaí do jeito que eu gosto. Recomendo!"</p>
+        <div class="estrelas" style="color: #fbbc04; font-size: 1.5rem; margin: 10px 0;">★★★★★</div> 
+        <strong>Samuel Andrade</strong>
+      </div>
+
+      <div class="carrossel" style="display: none;">
+        <p>"E sem duvida o melhor açai que ja tomei. totalmente exelente"</p>
+        <div class="estrelas" style="color: #fbbc04; font-size: 1.5rem; margin: 10px 0;">★★★★★</div >
+        <strong>Luiz fernando</strong>
+      </div>
+
+      <div class="carrossel" style="display: none;">
+        <p>"Açai de qualidade, entrega rapida vale muito apena"</p>
+        <div class="estrelas" style="color: #fbbc04; font-size: 1.5rem; margin: 10px 0;">★★★★★</div >
+        <strong>Alice silva</strong>
+      </div>
+
+      <button id="prev"> &#8592;</button>
+      <button id="next">&#8594;</button>
+    </div>
+  </section>
+
+  <hr style="border: 3px solid" />
+
+  <footer id="acai4" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">
+    <div class="footer-container">
+      <div class="horario">
+        <h3><i class="bi bi-clock"></i> Horário de funcionamento</h3>
+        <p>Segunda a sexta: <strong>18:30 às 23:30</strong></p>
+        <p>Sábado: <strong>18:30 às 00:00</strong></p>
+      </div>
+
+      <div class="contato">
+        <h3><i class="bi bi-chat-dots"></i> Fale conosco agora mesmo</h3>
+        <a href="https://wa.me/558187258861" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
+          <i class="bi bi-whatsapp"></i> Entre em contato
+        </a>
+      </div>
+
+      <div class="sobre-mim">
+        <p><i class="bi bi-c-circle"></i> Todos os direitos reservados</p>
+        <p>Desenvolvido por 
+          <a href="https://www.instagram.com/luizcode.tech/" target="_blank" rel="noopener noreferrer">
+            @Luizcode.tech
+          </a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./js/loja.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    AOS.init({
+      duration: 1000,
+      once: true,
+    });
+
+    // efeito JS: rolagem suave + fechar menu
+    document.querySelectorAll('#menu a').forEach(link => {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const target = document.querySelector(targetId);
+
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        toggleMenu(); // fecha o menu após clicar
+      });
+    });
+  </script>
+</body>
+</html>
